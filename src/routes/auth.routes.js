@@ -1,11 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const { signup, login } = require('../controllers/auth.controller');
-const { sendCode, verifyCode } = require('../controllers/otp.controller');
+const { signup, login, verifyLoginOTP, resendOTP } = require('../controllers/auth.controller');
 
+// User signup
 router.post('/signup', signup);
+
+// STEP 1: Login - sends OTP to email
 router.post('/login', login);
-router.post('/otp/send', sendCode);
-router.post('/otp/verify', verifyCode);
+
+// STEP 2: Verify OTP - returns JWT token
+router.post('/verify-otp', verifyLoginOTP);
+
+// Resend OTP if needed
+router.post('/resend-otp', resendOTP);
 
 module.exports = router;

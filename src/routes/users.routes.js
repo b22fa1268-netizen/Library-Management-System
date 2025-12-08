@@ -4,7 +4,6 @@ const auth = require('../middlewares/auth.middleware');
 const roleGuard = require('../middlewares/role.middleware');
 const User = require('../models/user.model');
 
-// GET current user
 router.get('/me', auth, async (req, res, next) => {
   try {
     res.json(req.user);
@@ -13,7 +12,6 @@ router.get('/me', auth, async (req, res, next) => {
   }
 });
 
-// GET all users (Admin only)
 router.get('/', auth, roleGuard(['admin']), async (req, res, next) => {
   try {
     const users = await User.findAll();
@@ -23,7 +21,6 @@ router.get('/', auth, roleGuard(['admin']), async (req, res, next) => {
   }
 });
 
-// GET user by ID (Admin only)
 router.get('/:id', auth, roleGuard(['admin']), async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -39,7 +36,6 @@ router.get('/:id', auth, roleGuard(['admin']), async (req, res, next) => {
   }
 });
 
-// UPDATE user (Admin only)
 router.put('/:id', auth, roleGuard(['admin']), async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -57,7 +53,6 @@ router.put('/:id', auth, roleGuard(['admin']), async (req, res, next) => {
   }
 });
 
-// DELETE user (Admin only)
 router.delete('/:id', auth, roleGuard(['admin']), async (req, res, next) => {
   try {
     const { id } = req.params;

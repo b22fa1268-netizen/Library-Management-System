@@ -21,7 +21,7 @@ class User {
 
   static async findById(id) {
     const { rows } = await pool.query(
-      'SELECT id, name, email, role, created_at FROM users WHERE id=$1',
+      'SELECT id, name, email, role, phone, profile_picture, is_active, last_login, created_at FROM users WHERE id=$1',
       [id]
     );
     return rows[0];
@@ -29,7 +29,7 @@ class User {
 
   static async findAll() {
     const { rows } = await pool.query(
-      'SELECT id, name, email, role, created_at FROM users ORDER BY created_at DESC'
+      'SELECT id, name, email, role, phone, is_active, last_login, created_at FROM users ORDER BY created_at DESC'
     );
     return rows;
   }
@@ -50,6 +50,13 @@ class User {
       [name, email, role, id]
     );
     return rows[0];
+  }
+
+  static async updateLastLogin(id) {
+    await pool.query(
+      'UPDATE users SET last_login = NOW() WHERE id=$1',
+      [id]
+    );
   }
 
   static async deleteById(id) {

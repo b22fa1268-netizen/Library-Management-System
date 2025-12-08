@@ -1,34 +1,59 @@
 version: '3.8'
+
 services:
-  db:
-    image: postgres:14
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: library_db
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: library_db
-    volumes:
-      - db-data:/var/lib/postgresql/data
+      POSTGRES_PASSWORD: Yx04310431
+      POSTGRES_DB: nandia
     ports:
-      - '5432:5432'
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - library_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # Express API Server
   api:
     build: .
-    command: npm run start
-    volumes:
-      - ./:/usr/src/app
-      - ./uploads:/usr/src/app/uploads
-    ports:
-      - '3000:3000'
+    container_name: library_api
+    restart: always
     environment:
-      - DB_HOST=db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASS=postgres
-      - DB_NAME=library_db
-      - JWT_SECRET=your_jwt_secret
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASS: Yx04310431
+      DB_NAME: nandia
+      JWT_SECRET: supersecretkey123!
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USER: youremail@example.com
+      MAIL_PASS: your-email-password
+    ports:
+      - "3000:3000"
     depends_on:
-      - db
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - library_network
 
 volumes:
-  db-data:
+  postgres_data:
+
+networks:
+  library_network:
+    driver: bridge

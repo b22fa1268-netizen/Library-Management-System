@@ -13,19 +13,12 @@ const categoriesRoutes = require('./routes/categories.routes');
 const reservationsRoutes = require('./routes/reservations.routes');
 const finesRoutes = require('./routes/fines.routes');
 const notificationsRoutes = require('./routes/notifications.routes');
-
-// NEW: Simple additions
 const wishlistsRoutes = require('./routes/wishlists.routes');
 const readingProgressRoutes = require('./routes/readingProgress.routes');
-
 const errorMiddleware = require('./middlewares/error.middleware');
-
-// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
-
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/books', booksRoutes);
@@ -35,12 +28,8 @@ app.use('/api/categories', categoriesRoutes);
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/fines', finesRoutes);
 app.use('/api/notifications', notificationsRoutes);
-
-// NEW routes
 app.use('/api/wishlists', wishlistsRoutes);
 app.use('/api/reading-progress', readingProgressRoutes);
-
-// Root endpoint
 app.get('/', (req, res) => res.json({ 
   message: 'Library API v2.5',
   endpoints: {
